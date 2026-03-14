@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Insoneater.exe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<body>
+
+<header class="top-bar">
+  <span>Insoneater.exe</span>
+</header>
+
+<div class="desktop">
+
+  <!-- ÍCONES -->
+  <div class="icon" onclick="openWindow('sobreWin')">
+    <img src="assets/app.png">
+    <span>Insoneater</span>
+  </div>
+
+  <div class="icon" onclick="openWindow('newsWin')">
+    <img src="assets/news.png">
+    <span>Notícias</span>
+  </div>
+
+  <div class="icon" onclick="openAccount()">
+  <img src="assets/eye.png">
+  <span>Conta</span>
+</div>
+
+  <!-- JANELA SOBRE -->
+  <div class="window draggable" id="sobreWin">
+    <div class="title-bar">
+      <span>Info</span>
+      <button class="close-btn" onclick="closeWindow('sobreWin')">X</button>
+    </div>
+    <div class="content">
+      <p>
+        Karoline sofre de insônia severa.
+        Seus pesadelos começam a se manifestar na realidade.
+      </p>
+    </div>
+  </div>
+
+  <!-- JANELA NOTÍCIAS -->
+  <div class="window draggable" id="newsWin">
+    <div class="title-bar">
+      <span>Notícias</span>
+      <button class="close-btn" onclick="closeWindow('newsWin')">X</button>
+    </div>
+    <div class="content">
+      <ul>
+        <li>Beta em desenvolvimento</li>
+        <li>Inscrições em breve</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PAINEL ADM -->
+  <div class="window admin-panel" id="adminWin">
+    <div class="title-bar">
+      <span>Administração</span>
+      <button class="close-btn green" onclick="closeWindow('adminWin')">X</button>
+    </div>
+    <div class="content">
+      <p>Área administrativa</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ProfileWin -->
+ <div class="window draggable" id="profileWin">
+  <div class="title-bar">
+    <span>Perfil</span>
+    <button class="close-btn" onclick="closeWindow('profileWin')">X</button>
+  </div>
+  <div class="content">
+    <p id="profileNick"></p>
+    <p id="profileCode"></p>
+    <button onclick="downloadMyPDF()">Baixar PDF novamente</button>
+    <button onclick="logout()">Deslogar</button>
+  </div>
+</div>
+
+<!-- MODAL SENHA ADM -->
+<div class="modal" id="adminModal">
+  <div class="modal-content">
+    <div class="title-bar">
+      <span>Senha ADM</span>
+      <button class="close-btn" onclick="closeAdmin()">X</button>
+    </div>
+
+    <div class="content">
+      <input type="password" id="adminPass" placeholder="Senha">
+      <button onclick="checkAdmin()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONTA -->
+<div class="modal" id="accountModal">
+  <div class="modal-content">
+
+    <div class="title-bar">
+      <span>Conta</span>
+      <button class="close-btn" onclick="closeAccount()">X</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="content" id="loginTab">
+      <input id="loginUser" placeholder="Nickname ou E-mail">
+      <input id="loginCode" placeholder="Código / Senha">
+      <button onclick="loginAccount()">Entrar</button>
+
+      <p class="switch-text">
+        Não possui uma conta ainda?
+        <span onclick="showRegister()">Criar uma agora</span>
+      </p>
+    </div>
+
+    <!-- CRIAR CONTA -->
+    <div class="content" id="registerTab" style="display:none">
+      <input id="registerEmail" placeholder="E-mail">
+      <input id="registerNick" placeholder="Nickname">
+      <button onclick="createAccount()">Criar conta</button>
+
+      <p class="switch-text">
+        Já tem uma conta?
+        <span onclick="showLogin()">Faça login agora</span>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- TASKBAR -->
+<footer class="taskbar">
+  <div class="taskbar-left">
+    <!-- futuramente pode ir algo aqui -->
+  </div>
+
+  <div class="taskbar-right">
+    <img src="assets/gear.png" class="task-icon" onclick="openAdmin()">
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

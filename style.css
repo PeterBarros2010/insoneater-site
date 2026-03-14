@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.top-bar {
+  height: 32px;
+  background: #0047ab;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+}
+
+.desktop {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 40px); /* desconta a barra de topo */
+  
+  background-image: url("assets/wallpaper.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.icon {
+  width: 80px;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.icon img {
+  width: 48px;
+}
+
+.window {
+  position: absolute;
+  top: 80px;
+  left: 120px;
+  width: 300px;
+  background: #ececec;
+  border: 3px solid #999;
+  display: none;
+}
+
+.title-bar {
+  background: #0047ab;
+  color: white;
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+}
+
+.close-btn {
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ff3b3b;      /* vermelho */
+  color: white;
+}
+
+.close-btn.green {
+  background: #2ecc71;
+  color: black;
+}
+
+.content {
+  padding: 10px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 260px;
+  background: #ececec;
+  border: 3px solid #999;
+}
+
+/* TASKBAR */
+.taskbar {
+  background: #000;
+  border-top: 2px solid #00ff66;
+  color: #00ff66;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  z-index: 999;
+}
+
+.taskbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.taskbar-left {
+  padding-left: 10px;
+}
+
+.task-icon {
+  width: 22px;
+  cursor: pointer;
+}
+/* PAINEL ADMIN – ESTÉTICA MATRIX */
+.admin {
+  background: #000;
+  color: #00ff66;
+  border: 2px solid #00ff66;
+  box-shadow: 0 0 10px #00ff66;
+
+  font-family: "Courier New", monospace;
+}
+.input-erro {
+  border: 2px solid red;
+  color: red;
+}
+
+/* CONTA */
+.switch-text {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.switch-text span {
+  color: #0047ab;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#accountModal input {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 6px;
+}
