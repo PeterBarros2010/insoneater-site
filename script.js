@@ -193,11 +193,11 @@ async function loginAccount() {
   }
 
   const { data, error } = await supabaseClient
-    .from("accounts")
-    .select("*")
-    .or(`email.eq.${encodeURIComponent(user)},nickname.eq.${encodeURIComponent(user)}`)
-    .eq("code", code)
-    .single();
+  .from("accounts")
+  .select("*")
+  .or(`email.eq.${user},nickname.eq.${user}`)
+  .eq("code", code)
+  .maybeSingle();
 
   if (error || !data) {
     alert("Dados inválidos");
